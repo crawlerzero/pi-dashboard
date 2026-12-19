@@ -1,0 +1,20 @@
+fb0: 800x480 16bpp -> RGB565
+{
+  "fb": {
+    "width": 800,
+    "height": 480,
+    "bpp": 16,
+    "format": "RGB565"
+  },
+  "run_seconds": 90.2,
+  "frames": 1439,
+  "avg_fps": 16.0,
+  "touch": {
+    "events": 0,
+    "touches": 0,
+    "first_touch_at": null
+  },
+  "screenshots": [
+    "99_end.png"
+  ]
+}

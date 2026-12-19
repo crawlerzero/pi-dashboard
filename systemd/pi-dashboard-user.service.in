@@ -1,0 +1,13 @@
+[Unit]
+Description=pi-dashboard phosphor HUD (user session)
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=__VENV_PYTHON__ -m pi_dashboard
+WorkingDirectory=__WORKDIR__
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

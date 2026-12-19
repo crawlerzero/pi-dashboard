@@ -1,0 +1,25 @@
+[Unit]
+Description=pi-dashboard phosphor HUD (kiosk display)
+After=local-fs.target
+# If a boot-time backlight service exists on the machine, add it here,
+# e.g. After=backlight-7inch.service, so the app's persisted level
+# wins.
+
+[Service]
+Type=simple
+# Root: the app owns the kiosk display, including the tty1 console
+# cursor (root-only device). Code lives in /opt (root-owned, outside
+# any user directory); config/state use FHS paths via XDG variables.
+User=root
+# XDG base dirs (NOT app dirs): the app places its files at
+# $XDG_CONFIG_HOME/pi_dashboard/ and $XDG_STATE_HOME/pi_dashboard/,
+# i.e. /etc/pi_dashboard/ and /var/lib/pi_dashboard/.
+Environment=XDG_CONFIG_HOME=/etc
+Environment=XDG_STATE_HOME=/var/lib
+ExecStart=__DEST__/.venv/bin/python -m pi_dashboard
+WorkingDirectory=__DEST__
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
