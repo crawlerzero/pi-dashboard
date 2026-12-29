@@ -43,7 +43,7 @@ Unknown keys are ignored, so the file can carry notes.
 | `width` / `height` | `800` / `480` | Expected framebuffer size (warning only) |
 | `rotate_180` | `true` | Pre-rotate the scene (panel mounted upside-down) |
 | `refresh_seconds` | `2.0` | Data refresh interval |
-| `mounts` | `["/", "/boot/firmware"]` | Filesystems to monitor (missing ones are skipped) |
+| `mounts` | `["/", "/boot/firmware"]` | Filesystems to monitor; configured mounts that are not mounted show as `OFFLINE` (e.g. a periodically powered-on external drive) |
 | `font_path` | auto | Monospace TTF; auto = DejaVu, then any `*Mono*.ttf` |
 | `font_size` | `13` | Font pixel size (grid reflows from measured metrics) |
 | `fb_path` | `/dev/fb0` | Framebuffer device |

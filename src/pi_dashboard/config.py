@@ -71,6 +71,8 @@ def load_config(path: Path | None = None) -> Config:
         return cfg
     known = {f.name for f in dataclasses.fields(Config)}
     updates = {k: v for k, v in raw.items() if k in known}
+    if "mounts" in updates:  # TOML arrays parse as lists; keep the tuple type
+        updates["mounts"] = tuple(updates["mounts"])
     return replace(cfg, **updates)
 
 

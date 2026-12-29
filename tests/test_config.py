@@ -64,6 +64,13 @@ def test_save_brightness_wrapper(tmp_path):
     assert load_config(path).brightness == 128
 
 
+def test_mounts_normalized_to_tuple(tmp_path):
+    path = tmp_path / "config.toml"
+    path.write_text('mounts = ["/", "/mnt/nas"]\n')
+    cfg = load_config(path)
+    assert cfg.mounts == ("/", "/mnt/nas")
+
+
 def test_xdg_config_home_is_base_dir(tmp_path, monkeypatch):
     # XDG_CONFIG_HOME is the base dir (like ~/.config); the app dir
     # goes UNDER it. Regression: the system unit once set it to the
